@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dexter | Miami Metro Dosyası</title>
+<meta name="description" content="Dexter temalı hayran sitesi. Yakında: kendi oyunumuz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12171a;      /* Gece */
+  --panel:#1b2226;    /* Dosya kağıdı gölgesi */
+  --glass:#e9eeec;    /* Mikroskop camı */
+  --blood:#9b1118;    /* Kan */
+  --blood-bright:#c8161f;
+  --miami:#2a8f89;    /* Miami turkuazı */
+  --muted:#9aa7a9;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);color:var(--glass);
+  font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.65;
+  font-size:1.05rem;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--miami);outline-offset:3px}
+
+/* ---------- Üst menü ---------- */
+nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem clamp(1rem,5vw,3rem);
+  border-bottom:1px solid #263035;
+}
+nav strong{font-family:"Special Elite",monospace;font-size:1.2rem;letter-spacing:.04em}
+nav ul{list-style:none;display:flex;gap:1.5rem;padding:0}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--glass)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  min-height:78vh;padding:clamp(3rem,10vw,7rem) clamp(1rem,5vw,3rem) 0;
+  background:
+    radial-gradient(60% 50% at 80% 0%, rgba(42,143,137,.28), transparent 70%),
+    var(--ink);
+}
+.hero h1{
+  font-family:"Special Elite",monospace;font-weight:400;
+  font-size:clamp(4.5rem,18vw,13rem);line-height:.95;
+  color:var(--glass);letter-spacing:-.02em;
+  position:relative;z-index:2;
+}
+.hero h1 span{color:var(--blood-bright)}
+.hero p{
+  max-width:34rem;margin-top:1.5rem;color:var(--muted);
+  font-size:1.2rem;position:relative;z-index:2;
+}
+.btn{
+  display:inline-block;margin-top:2rem;padding:.85rem 1.6rem;
+  background:var(--blood);color:#fff;text-decoration:none;font-weight:600;
+  border-radius:2px;position:relative;z-index:2;
+  transition:background .2s;
+}
+.btn:hover{background:var(--blood-bright)}
+
+/* Akan kan: sayfadaki tek büyük hareket */
+.drips{position:absolute;left:0;right:0;top:0;height:100%;z-index:1;pointer-events:none}
+.drips i{
+  position:absolute;top:0;width:var(--w,12px);height:0;
+  background:linear-gradient(var(--blood),var(--blood-bright));
+  border-radius:0 0 50% 50%/0 0 14px 14px;
+  animation:drip var(--t,5s) cubic-bezier(.5,0,.4,1) var(--d,0s) forwards;
+}
+.drips i::after{ /* damla ucu */
+  content:"";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  width:calc(var(--w,12px) * 1.5);height:calc(var(--w,12px) * 1.5);
+  background:var(--blood-bright);border-radius:50%;
+}
+@keyframes drip{to{height:var(--h,40%)}}
+
+/* ---------- Bölümler ---------- */
+section{padding:clamp(3rem,8vw,6rem) clamp(1rem,5vw,3rem);max-width:68rem;margin:0 auto}
+h2{
+  font-family:"Special Elite",monospace;font-weight:400;
+  font-size:clamp(1.8rem,5vw,2.8rem);margin-bottom:1.5rem;
+}
+.file{
+  background:var(--panel);border-left:6px solid var(--blood);
+  padding:2rem;display:grid;gap:1.5rem;
+  grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));
+}
+.file dt{color:var(--muted);font-size:.9rem}
+.file dd{font-family:"Special Elite",monospace;font-size:1.25rem;margin-top:.15rem}
+
+.code{display:grid;gap:1.25rem;max-width:42rem}
+.code div{border-left:2px solid var(--miami);padding-left:1.25rem}
+.code h3{font-family:"Special Elite",monospace;font-weight:400;font-size:1.3rem}
+.code p{color:var(--muted)}
+
+.game{
+  background:var(--glass);color:var(--ink);
+  max-width:none;margin:0;
+}
+.game > div{max-width:68rem;margin:0 auto}
+.game h2{color:var(--ink)}
+.game p{max-width:36rem}
+.tag{
+  display:inline-block;margin-top:1.5rem;padding:.4rem .9rem;
+  border:2px solid var(--blood);color:var(--blood);font-weight:600;
+  transform:rotate(-2deg);
+}
+
+footer{
+  text-align:center;padding:2rem 1rem;color:var(--muted);font-size:.9rem;
+  border-top:1px solid #263035;
+}
+
+@media (max-width:560px){nav ul{gap:1rem}}
+@media (prefers-reduced-motion:reduce){
+  .drips i{animation:none;height:var(--h,40%)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <strong>Dexter</strong>
+  <ul>
+    <li><a href="#dosya">Dosya</a></li>
+    <li><a href="#kod">Kod</a></li>
+    <li><a href="#oyun">Oyun</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="drips" aria-hidden="true">
+    <i style="left:6%;--w:10px;--h:55%;--t:6s;--d:.6s"></i>
+    <i style="left:21%;--w:14px;--h:35%;--t:4.5s;--d:1.2s"></i>
+    <i style="left:37%;--w:8px;--h:62%;--t:7s;--d:.3s"></i>
+    <i style="left:52%;--w:12px;--h:42%;--t:5s;--d:1.8s"></i>
+    <i style="left:68%;--w:16px;--h:30%;--t:4s;--d:.9s"></i>
+    <i style="left:81%;--w:9px;--h:58%;--t:6.5s;--d:2.2s"></i>
+    <i style="left:93%;--w:12px;--h:38%;--t:5.5s;--d:1.5s"></i>
+  </div>
+  <h1>Dex<span>ter</span></h1>
+  <p>Gündüz Miami Metro’nun kan analisti. Geceleri ise sadece o bilir. Bir hayran sitesi, ve yakında kendi oyunumuzun evi.</p>
+  <a class="btn" href="#oyun">Oyunu gör</a>
+</header>
+
+<section id="dosya">
+  <h2>Dosya</h2>
+  <dl class="file">
+    <div><dt>Ad</dt><dd>Dexter Morgan</dd></div>
+    <div><dt>Meslek</dt><dd>Kan lekesi analisti</dd></div>
+    <div><dt>Şehir</dt><dd>Miami, Florida</dd></div>
+    <div><dt>Alışkanlık</dt><dd>Sabah kahvesi ve tatlı</dd></div>
+  </dl>
+</section>
+
+<section id="kod">
+  <h2>Kod</h2>
+  <div class="code">
+    <div>
+      <h3>Dikkat çekme</h3>
+      <p>Herkes gibi görün, herkes gibi gül, herkes gibi sıkıl.</p>
+    </div>
+    <div>
+      <h3>Önce hazırlan</h3>
+      <p>Hiçbir şey şansa bırakılmaz. Plan her zaman acelenin önündedir.</p>
+    </div>
+    <div>
+      <h3>Sakin kal</h3>
+      <p>Kalabalıkta da, laboratuvarda da aynı yüz ifadesi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="game" id="oyun">
+  <div>
+    <h2>Oyun</h2>
+    <p>Kendi oyunumu yapıyorum. Bu sayfa şimdilik deneme, oyunun adı, görselleri ve indirme bağlantısı hazır olunca buraya gelecek.</p>
+    <span class="tag">Yakında</span>
+  </div>
+</section>
+
+<footer>
+  Bu bir hayran sitesidir. Dexter, ilgili hak sahiplerine aittir.
+</footer>
+
+</body>
+</html>
